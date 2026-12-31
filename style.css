@@ -1,0 +1,132 @@
+:root {
+  color-scheme: dark;
+  font-family: "Arial Black", "Hiragino Kaku Gothic ProN", sans-serif;
+  background: #080d17;
+  color: #f7fbff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(39, 80, 115, 0.28), transparent 35%),
+    #080d17;
+}
+
+.game-shell {
+  width: min(960px, 100vw);
+  padding: 14px;
+}
+
+.hud {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border: 1px solid #26384d;
+  border-bottom: 0;
+  background: #101927;
+  letter-spacing: 0.08em;
+}
+
+.brand { color: #54c8ff; font-size: 14px; }
+.brand-mark {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 8px;
+  border: 3px solid #54c8ff;
+  transform: rotate(45deg);
+}
+
+.stats {
+  display: flex;
+  gap: 24px;
+  color: #8295aa;
+  font-size: 12px;
+}
+
+.stats strong { color: white; margin-left: 6px; }
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #26384d;
+  background: #17283b;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  background: rgba(5, 10, 18, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+.overlay.hidden { display: none; }
+.overlay h1 {
+  margin: 0;
+  color: #70d8ff;
+  font-size: clamp(42px, 9vw, 88px);
+  line-height: 1;
+  text-shadow: 5px 5px 0 #173c5b;
+}
+
+.overlay h2 { font-size: clamp(24px, 5vw, 44px); }
+.overlay p { margin: 16px 0 24px; color: #cad8e5; }
+.overlay .eyebrow { margin: 0 0 10px; color: #ff657a; letter-spacing: 0.2em; }
+.overlay small { margin-top: 18px; color: #8295aa; }
+
+button {
+  min-width: 64px;
+  border: 0;
+  border-radius: 4px;
+  background: #2fb8ed;
+  color: #07111d;
+  font: 900 16px/1 "Arial Black", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #14658a;
+}
+
+.overlay button {
+  padding: 16px 28px;
+  font-size: 18px;
+}
+
+button:active { transform: translateY(3px); box-shadow: 0 2px 0 #14658a; }
+
+.controls {
+  display: none;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 10px;
+  padding-top: 10px;
+}
+
+.controls button { height: 58px; touch-action: none; }
+.controls .jump { background: #ffcc57; box-shadow: 0 5px 0 #9b6819; }
+
+@media (max-width: 700px), (pointer: coarse) {
+  body { place-items: start center; }
+  .game-shell { padding: 8px; }
+  .hud { height: 46px; }
+  .stats { gap: 10px; }
+  .stats span { display: grid; }
+  .stats strong { margin: 2px 0 0; }
+  .controls { display: grid; }
+  .overlay small { display: none; }
+}
